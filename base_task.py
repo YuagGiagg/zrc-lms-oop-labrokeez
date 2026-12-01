@@ -11,11 +11,11 @@ class AcademicTask(ABC):
 
     def submit_work(self):
         if self.is_graded:
-            print(f"Task '{self.title}' has already been graded. Cannot resubmit.")
+            print("This task is already graded.")
         elif self.is_submitted:
-            print(f"Task '{self.title}' has already been submitted.")
+            print("This task is already submitted.")
         else:
-            print(f"Submitting work for task '{self.title}'...")
+            print("Submitting work...")
             self.is_submitted = True
 
     @abstractmethod
@@ -24,23 +24,22 @@ class AcademicTask(ABC):
 
     def get_details(self):
         if self.is_graded:
-            status = f"Graded ({self.score}/{self.max_points})"
+            status = "Graded"
         elif self.is_submitted:
             status = "Submitted"
         else:
             status = "Pending"
 
-        return f"Title: {self.title} | Max Points: {self.max_points} | Status: {status}"
+        return f"{self.title} - {status}"
 
 
 class Homework(AcademicTask):
     def grade_work(self, points):
         if not self.is_submitted:
-            print(f"Cannot grade '{self.title}' before it is submitted.")
-            return
-        if not (0 <= points <= self.max_points):
-            raise ValueError(f"Points must be between 0 and {self.max_points}.")
-
-        self.score = points
-        self.is_graded = True
-        print(f"Graded '{self.title}': {self.score}/{self.max_points}")
+            print("Submit the task first!")
+        elif points < 0 or points > self.max_points:
+            print("Invalid score!")
+        else:
+            self.score = points
+            self.is_graded = True
+            print(f"Score: {self.score}/{self.max_points}")
