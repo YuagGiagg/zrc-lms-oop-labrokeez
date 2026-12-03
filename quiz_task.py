@@ -23,7 +23,8 @@ class Quiz(AcademicTask):
             self.score = (correct_answers / self.__total_questions) * self.max_points
             self.is_graded = True
             print(f"Score: {self.score}/{self.max_points}")
-            
+
+#testing
 quiz1 = Quiz("Science Quiz", 50, 20)
 
 quiz1.submit_work()
