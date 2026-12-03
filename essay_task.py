@@ -32,10 +32,3 @@ class Essay(AcademicTask):
         print(f"[ESSAY] {self.title} - Max Points: {self.max_points}")
         print(f"Minimum Words: {self.__minimum_words}")
         print(f"Submitted Words: {self.submitted_word_count}")
-
-
-essay1 = Essay("My Favorite Subject", 50, 300)
-
-essay1.submit_work(350)
-essay1.grade_work()
-essay1.get_details()
