@@ -20,28 +20,3 @@ class AcademicTask(ABC):
         pass
 
 
-class Homework(AcademicTask):
-
-    def submit_work(self):
-        if self.is_graded:
-            print("This task is already graded.")
-        elif self.is_submitted:
-            print("This task is already submitted.")
-        else:
-            print("Submitting work...")
-            self.is_submitted = True
-            
-    def grade_work(self, points):
-        if not self.is_submitted:
-            print("Submit the task first!")
-        elif points < 0 or points > self.max_points:
-            print("Invalid score!")
-        else:
-            self.score = points
-            self.is_graded = True
-            print(f"Score: {self.score}/{self.max_points}")
-            
-homework1 = Homework("Math Homework", 50)
-
-homework1.submit_work()
-homework1.grade_work(40)
