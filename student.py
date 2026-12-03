@@ -1,5 +1,5 @@
 class StudentProfile:
-    def __init__(self, student_name, student_id, total_score):
+    def __init__(self, student_name, student_id, total_score = 0):
         self.student_name = student_name
         self.student_id = student_id
         self.__total_score = 0

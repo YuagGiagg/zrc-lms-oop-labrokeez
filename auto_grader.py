@@ -1,10 +1,13 @@
 class BatchGrader:
     def process_grades(self, assignment_list, student_profile):
-         print(f"---Running Autog-Grader for {student_profile.student_name}---")   
+        print(f"--- Running Auto-Grader for {student_profile.student_name} ---")
 
-         for assignment in assignment_list :
-            details = assignment.get_details()
+        for assignment in assignment_list:
             score = assignment.grade_work()
-            student_profile.add_points(score)
+            if score is not None:
+                student_profile.add_points(score)
+            details = assignment.get_details()
+            if details is not None:
+                print(details)
 
-         print(f"Final Grade Processed! Total Score: {student_profile.get_current_score()}")
+        print(f"\nFinal Grade Processed! Total Score: {student_profile.get_current_score()}")

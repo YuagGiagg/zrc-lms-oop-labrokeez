@@ -27,6 +27,7 @@ class Essay(AcademicTask):
 
             self.is_graded = True
             print(f"Score: {self.score}/{self.max_points}")
+            return self.score
 
     def get_details(self):
         print(f"[ESSAY] {self.title} - Max Points: {self.max_points}")
