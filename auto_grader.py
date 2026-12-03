@@ -1,4 +1,3 @@
-#hi
 class BatchGrader:
     def process_grades(self, assignment_list, student_profile):
          print(f"---Running Autog-Grader for {student_profile.student_name}---")   
