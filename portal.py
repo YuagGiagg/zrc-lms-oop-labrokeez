@@ -3,11 +3,10 @@ class CoursePortal:
         self.course_id = None
         self.course_name = course_name
         self.is_locked = False
-    
+
     def lock_portal(self):
         self.is_locked = True
         print("Deadline passed. Portal is now locked.")
-
 
     def accept_submission(self, submission):
         if self.is_locked:

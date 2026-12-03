@@ -28,15 +28,9 @@ class Essay(AcademicTask):
 
             self.is_graded = True
             print(f"Score: {self.score}/{self.max_points}")
+            return self.score
 
     def get_details(self):
         print(f"[ESSAY] {self.title} - Max Points: {self.max_points}")
         print(f"Minimum Words: {self.__minimum_words}")
         print(f"Submitted Words: {self.submitted_word_count}")
-
-
-essay1 = Essay("My Favorite Subject", 50, 300)
-
-essay1.submit_work(350)
-essay1.grade_work()
-essay1.get_details()
