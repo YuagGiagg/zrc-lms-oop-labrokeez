@@ -1,4 +1,3 @@
-
 from base_task import AcademicTask
 
 class Quiz(AcademicTask):
