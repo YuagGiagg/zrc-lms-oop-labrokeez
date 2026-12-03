@@ -10,6 +10,19 @@ class AcademicTask(ABC):
         self.score = 0
 
     def submit_work(self):
+        pass
+
+    @abstractmethod
+    def grade_work(self, points):
+        pass
+
+    def get_details(self):
+        pass
+
+
+class Homework(AcademicTask):
+
+    def submit_work(self):
         if self.is_graded:
             print("This task is already graded.")
         elif self.is_submitted:
@@ -17,23 +30,7 @@ class AcademicTask(ABC):
         else:
             print("Submitting work...")
             self.is_submitted = True
-
-    @abstractmethod
-    def grade_work(self, points):
-        pass
-
-    def get_details(self):
-        if self.is_graded:
-            status = "Graded"
-        elif self.is_submitted:
-            status = "Submitted"
-        else:
-            status = "Pending"
-
-        return f"{self.title} - {status}"
-
-
-class Homework(AcademicTask):
+            
     def grade_work(self, points):
         if not self.is_submitted:
             print("Submit the task first!")
