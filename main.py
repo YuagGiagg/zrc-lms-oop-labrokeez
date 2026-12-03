@@ -8,7 +8,6 @@ from portal import CoursePortal
 
 
 
-
 #practical 2
 from student import StudentProfile
 from portal import CoursePortal
