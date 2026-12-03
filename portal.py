@@ -1,3 +1,4 @@
+#member c 
 class CoursePortal:
     def __init__(self, course_name):
         self.course_id = None

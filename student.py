@@ -1,4 +1,3 @@
-
 class StudentProfile:
     def __init__(self, student_name, student_id, total_score = 0):
         self.student_name = student_name
